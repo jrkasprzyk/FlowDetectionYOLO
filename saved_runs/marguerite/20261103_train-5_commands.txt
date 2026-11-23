@@ -35,3 +35,16 @@ This outputs the classifications for each image in json format (also included in
     --split test
 
 The eval run output is also saved in this folder under >20261109_model5.
+
+6. I ran the prediction, using this same model instance, on the full set of the 2026 HFlume images.
+Note that I use the recently developed --csv tag to output to an easily usable tabulated version of the
+predicted results. Also, I use the recursive commands for the prediction to run through each of the
+12 months folders of images. Finally, I add the "mps" tag for device, since I am running on MacOS 
+(unsure if this is necessary, since i've predict without this tag successfully in the past).
+The prediction took about 70 minutes to run.
+
+    poetry run predict \
+    --model runs/train-5/weights/best.pt \
+    --source "/Users/malo1039/Library/CloudStorage/OneDrive-UCB-O365/Datasets/HFlume_2025_*/*.*" \
+    --csv 2025Hflume-predictresults-train5model.csv
+    -- device mps   
